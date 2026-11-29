@@ -14,7 +14,7 @@ MIX_ENV=prod mix assets.build
 MIX_ENV=prod mix assets.deploy
 
 # Migrações do banco de dados
-MIX_ENV=prod mix ecto.migrate
+# MIX_ENV=prod mix ecto.migrate
 
 # Geração e compilação da release Phoenix
 MIX_ENV=prod mix phx.gen.release
