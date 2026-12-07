@@ -1,0 +1,20 @@
+<Layouts.app flash={@flash}>
+  <h1>Listing Users</h1>
+
+  <.link navigate={~p"/users/new"}>New User</.link>
+
+  <table>
+    <%= for user <- @users do %>
+      <tr>
+        <td><b><%= first_name(user) %></b> (<%= user.id %>)</td>
+        <td><.link navigate={~p"/users/#{user.id}"}>View</.link></td>
+        <td><.link navigate={~p"/users/#{user.id}/edit"}>Edit</.link></td>
+        <td>
+          <.link href={~p"/users/#{user.id}"} method="delete" data-confirm="Tem certeza?">
+            Delete
+          </.link>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+</Layouts.app>
