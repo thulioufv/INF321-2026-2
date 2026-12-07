@@ -13,8 +13,14 @@ defmodule Rumbl.Accounts.User do
     user
     |> cast(attrs, [:name, :username])
     |> validate_required([:name, :username])
-    |> validate_length(:username, min: 1, max: 20)
+    |> validate_length(:username,
+         min: 1,
+         max: 20,
+         message: "deve ter entre 1 e 20 caracteres"
+       )
     |> validate_format(:username, ~r/^[a-zA-Z0-9_]+$/,
-         message: "só pode conter letras, números e underlines")
+         message: "deve conter apenas letras, números e underlines (sem espaços ou caracteres especiais)"
+       )
+    |> unique_constraint(:username, message: "já está em uso")
   end
 end

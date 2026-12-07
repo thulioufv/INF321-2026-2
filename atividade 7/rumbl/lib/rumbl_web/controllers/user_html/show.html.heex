@@ -1,8 +1,8 @@
 <Layouts.app flash={@flash}>
-  <h1>Showing User</h1>
+  <h1>Mostrando usuário</h1>
 
   <b><%= first_name(@user) %></b> (<%= @user.id %>)
   <p>Username: <%= @user.username %></p>
 
-  <.link navigate={~p"/users"}>Back</.link>
+  <.link navigate={~p"/users"}>Voltar</.link>
 </Layouts.app>

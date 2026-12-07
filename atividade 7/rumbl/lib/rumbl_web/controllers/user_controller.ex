@@ -23,7 +23,7 @@ defmodule RumblWeb.UserController do
     case Accounts.create_user(user_params) do
       {:ok, user} ->
         conn
-        |> put_flash(:info, "#{user.name} created!")
+        |> put_flash(:info, "Usuário #{user.name} criado com sucesso!")
         |> redirect(to: ~p"/users")
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -43,7 +43,7 @@ defmodule RumblWeb.UserController do
     case Accounts.update_user(user, user_params) do
       {:ok, user} ->
         conn
-        |> put_flash(:info, "#{user.name} updated!")
+        |> put_flash(:info, "Usuário #{user.name} atualizado com sucesso!")
         |> redirect(to: ~p"/users")
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -56,7 +56,7 @@ defmodule RumblWeb.UserController do
     {:ok, _user} = Accounts.delete_user(user)
 
     conn
-    |> put_flash(:info, "#{user.name} deleted!")
+    |> put_flash(:info, "Usuário #{user.name} excluído com sucesso!")
     |> redirect(to: ~p"/users")
   end
 end
