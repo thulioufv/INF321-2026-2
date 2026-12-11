@@ -1,0 +1,17 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <h1>Entrar</h1>
+
+  <.form :let={f} for={to_form(%{}, as: :session)} action={~p"/sessions"}>
+    <div>
+      <.input field={f[:username]} type="text" placeholder="Nome de usuário" />
+    </div>
+    <div>
+      <.input field={f[:password]} type="password" placeholder="Senha" />
+    </div>
+    <div>
+      <.button type="submit">Entrar</.button>
+    </div>
+  </.form>
+
+  <.link navigate={~p"/users/new"}>Criar conta</.link>
+</Layouts.app>

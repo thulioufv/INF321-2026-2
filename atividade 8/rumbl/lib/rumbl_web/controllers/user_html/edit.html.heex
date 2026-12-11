@@ -1,0 +1,23 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <h1>Editar usuário</h1>
+
+    <%= if @changeset.action do %>
+    <div class="alert alert-danger">
+        <p>Algum erro aconteceu! Por favor, confira os dados.</p>
+    </div>
+    <% end %>
+
+    <.form :let={f} for={@changeset} action={~p"/users/#{@user}"}>
+    <div>
+        <.input field={f[:name]} type="text" placeholder="Nome" />
+    </div>
+    <div>
+        <.input field={f[:username]} type="text" placeholder="Nome de usuário" />
+    </div>
+    <div>
+        <.button type="submit">Atualizar usuário</.button>
+    </div>
+    </.form>
+
+    <.link href={~p"/users"}>Voltar</.link>
+</Layouts.app>

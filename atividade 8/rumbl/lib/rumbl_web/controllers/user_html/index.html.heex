@@ -1,0 +1,55 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Listando usuários</h1>
+    <.link navigate={~p"/users/new"} class="btn btn-primary btn-sm">
+      Novo usuário
+    </.link>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>ID</th>
+        <th class="text-right">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= for user <- @users do %>
+        <tr>
+          <td><b><%= first_name(user) %></b></td>
+          <td><%= user.id %></td>
+          <td>
+                        <div class="flex justify-end gap-2">
+              <.link navigate={~p"/users/#{user.id}"} class="btn btn-sm btn-ghost">
+                Ver
+              </.link>
+              <.link
+                navigate={~p"/users/#{user.id}/edit"}
+                class={[
+                  "btn btn-sm btn-outline btn-info",
+                  @current_user.id != user.id && "opacity-40 grayscale"
+                ]}
+                title={@current_user.id != user.id && "Você só pode editar a sua própria conta"}
+              >
+                Editar
+              </.link>
+              <.link
+                href={~p"/users/#{user.id}"}
+                method="delete"
+                data-confirm="Tem certeza que deseja excluir este usuário?"
+                class={[
+                  "btn btn-sm btn-outline btn-error",
+                  @current_user.id != user.id && "opacity-40 grayscale"
+                ]}
+                title={@current_user.id != user.id && "Você só pode excluir a sua própria conta"}
+              >
+                Excluir
+              </.link>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</Layouts.app>

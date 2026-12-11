@@ -1,0 +1,26 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <h1>Novo usuário</h1>
+
+  <%= if @changeset.action do %>
+    <div class="alert alert-danger">
+      <p>Algum erro aconteceu! Por favor, confira os dados.</p>
+    </div>
+  <% end %>
+
+  <.form :let={f} for={@changeset} action={~p"/users"}>
+    <div>
+      <.input field={f[:name]} type="text" placeholder="Nome" />
+    </div>
+    <div>
+      <.input field={f[:username]} type="text" placeholder="Nome de usuário" />
+    </div>
+    <div>
+      <.input field={f[:password]} type="password" placeholder="Senha" />
+    </div>
+    <div>
+      <.button>Criar usuário</.button>
+    </div>
+  </.form>
+
+  <.link navigate={~p"/users"}>Voltar</.link>
+</Layouts.app>

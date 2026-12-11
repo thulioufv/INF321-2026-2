@@ -1,0 +1,47 @@
+
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="space-y-6">
+
+    <h1 class="text-2xl font-bold">
+      Vídeo <%= @video.id %>
+    </h1>
+
+    <div class="space-y-2">
+      <p>
+        <strong>ID:</strong> <%= @video.id %>
+      </p>
+
+      <p>
+        <strong>Título:</strong> <%= @video.title %>
+      </p>
+
+      <p>
+        <strong>URL:</strong>
+        <.link href={@video.url} target="_blank">
+          [link para vídeo]
+        </.link>
+      </p>
+    </div>
+
+    <!-- Área visual de reprodução -->
+    <div class="aspect-video w-full rounded-lg bg-gray-300 flex items-center justify-center">
+
+      <div class="h-16 w-16 rounded-full bg-gray-600 flex items-center justify-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="white"
+          class="h-9 w-9"
+        >
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </div>
+
+    </div>
+
+    <.link navigate={~p"/videos"}>
+      Voltar aos vídeos
+    </.link>
+
+  </div>
+</Layouts.app>
